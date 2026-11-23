@@ -1,5 +1,5 @@
 /* 알림 도우미가 쓰는 계산 함수 (Firebase 없이 시험할 수 있게 따로 둠) */
-const GRADES = ['leader', 'normal', 'chair', 'sec'];
+const GRADES = ['leader', 'normal', 'chair', 'head', 'sec'];   // head = 의왕의힘 단장
 
 /* 한국 날짜 'YYYY-MM-DD' — GitHub는 UTC로 돌기 때문에 9시간을 더해 셈 */
 const kstDay = nowMs => new Date(nowMs + 9 * 3600000).toISOString().slice(0, 10);
