@@ -255,7 +255,7 @@ async function statsJob(){
      평소에는 관리자 화면이 승인·배치할 때 public/stats를 바로 고침 */
   if (!needsRecount(st.exists ? st.data().countedDay : undefined, NOW) && st.exists && st.data().membersAt !== undefined) return;   // 알림 도우미가 한 번도 세지 않았으면(7C 처음) 오늘 이미 셌어도 다시 셈
   const [byGrade, byArea] = await Promise.all([
-    db.collection('members').where('grade', 'in', ['leader', 'chair', 'sec']).get(),
+    db.collection('members').where('grade', 'in', ['leader', 'chair', 'head', 'sec']).get(),
     db.collection('members').where('area', '!=', '').get(),
   ]);
   const docs = [...new Map([...byGrade.docs, ...byArea.docs].map(d => [d.id, { id: d.id, data: d.data() }])).values()];
